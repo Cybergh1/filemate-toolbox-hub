@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ApiVideoRouteImport } from './routes/api/video'
+import { Route as ApiVideoFileRouteImport } from './routes/api/video-file'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,53 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiVideoRoute = ApiVideoRouteImport.update({
+  id: '/api/video',
+  path: '/api/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVideoFileRoute = ApiVideoFileRouteImport.update({
+  id: '/api/video-file',
+  path: '/api/video-file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
+  '/api/video': typeof ApiVideoRoute
+  '/api/video-file': typeof ApiVideoFileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
+  '/api/video': typeof ApiVideoRoute
+  '/api/video-file': typeof ApiVideoFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
+  '/api/video': typeof ApiVideoRoute
+  '/api/video-file': typeof ApiVideoFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/help' | '/privacy'
+  fullPaths: '/' | '/help' | '/privacy' | '/api/video' | '/api/video-file'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/help' | '/privacy'
-  id: '__root__' | '/' | '/help' | '/privacy'
+  to: '/' | '/help' | '/privacy' | '/api/video' | '/api/video-file'
+  id: '__root__' | '/' | '/help' | '/privacy' | '/api/video' | '/api/video-file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HelpRoute: typeof HelpRoute
   PrivacyRoute: typeof PrivacyRoute
+  ApiVideoRoute: typeof ApiVideoRoute
+  ApiVideoFileRoute: typeof ApiVideoFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/video': {
+      id: '/api/video'
+      path: '/api/video'
+      fullPath: '/api/video'
+      preLoaderRoute: typeof ApiVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/video-file': {
+      id: '/api/video-file'
+      path: '/api/video-file'
+      fullPath: '/api/video-file'
+      preLoaderRoute: typeof ApiVideoFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +123,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HelpRoute: HelpRoute,
   PrivacyRoute: PrivacyRoute,
+  ApiVideoRoute: ApiVideoRoute,
+  ApiVideoFileRoute: ApiVideoFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -33,3 +33,5 @@ use the editor.
 - Keep the shared FileMate frame and theme in `src/components/filemate-shell.tsx`; it wraps routed content so navigation and appearance stay consistent.
 - Use URL search fields for the toolkit tab, tool, and video platform; links must preserve the intended screen on reload.
 - Keep local file processing in client-safe helpers called from user actions; never upload selected files without an explicitly connected processing feature.
+
+- Use browser audio decoding with a locally loaded MP3 encoder and PDF object optimization for file tools; preserve PDF text and avoid sending files to external services.
