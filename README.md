@@ -1,14 +1,22 @@
-# Welcome to your Lovable project
+# Filemate Toolbox Hub
+
+Build me this same tools website same UI very professional responsive on all devices professional powerful font sans serif and giest and smaller text do screenshot well 
+
+
+
+https://www.filemate.app. Check all the tabs
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://filemate-toolbox-hub.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/035193fe-c903-4352-af51-09296cd81d9f).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +28,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
