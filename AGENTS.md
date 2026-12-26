@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the shared FileMate frame and theme in `src/components/filemate-shell.tsx`; it wraps routed content so navigation and appearance stay consistent.
+- Use URL search fields for the toolkit tab, tool, and video platform; links must preserve the intended screen on reload.
+- Keep local file processing in client-safe helpers called from user actions; never upload selected files without an explicitly connected processing feature.

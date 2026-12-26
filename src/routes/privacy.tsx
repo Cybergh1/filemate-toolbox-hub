@@ -1,0 +1,8 @@
+import { createFileRoute } from '@tanstack/react-router';
+export const Route = createFileRoute('/privacy')({
+ head: () => ({ meta: [{ title: 'Privacy — FileMate' }, { name: 'description', content: 'How this FileMate toolkit handles selected files and session history.' }, { property: 'og:title', content: 'Privacy — FileMate' }, { property: 'og:description', content: 'Your files and your toolkit.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),
+ component: Privacy,
+});
+function Privacy() {
+ return <article className="information-page page-enter"><p className="eyebrow">YOUR FILES, YOUR SPACE</p><h1>Privacy</h1><p className="subtitle">A clear look at this toolkit.</p><section><h2>Your selected files</h2><p>Image compression happens in your browser. This application does not upload your selected images. The MP4 and PDF selection screens do not upload or process files, and video downloading is not connected.</p></section><section><h2>Recent activity</h2><p>History is kept in memory during this session. Refreshing or closing the page clears it. History does not store copies of your files.</p></section><section><h2>Sharing</h2><p>Sharing buttons open the service you select or your device’s share sheet. Those services have their own privacy policies. Share only information you want to send.</p></section><section><h2>Before public launch</h2><p>This is an initial description of the toolkit’s current file handling, not a complete legal policy. The site owner’s contact details and any future processing services need to be included before launch.</p></section></article>;
+}
